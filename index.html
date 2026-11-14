@@ -358,13 +358,6 @@
                     </div>
                 </div>
                 
-                <!-- Pane 6: Station Wiki -->
-                <div class="config-pane" id="pane-wiki" style="display:none; flex-direction:column; gap:14px; height:100%; overflow-y:auto; padding-right:4px;">
-                    <div id="wiki-content" style="display:flex; flex-direction:column; gap:14px;">
-                        <!-- Wiki details dynamically populated here -->
-                    </div>
-                </div>
-                
             </div>
         </div>
         
@@ -377,7 +370,6 @@
             <button class="map-popup-btn" id="popup-btn-waypoint">设为必经打卡站</button>
             <button class="map-popup-btn" id="popup-btn-avoid">设为避让站</button>
             <button class="map-popup-btn" id="popup-btn-cruise" style="display:none; color:var(--state-end); font-weight:bold;">开始巡游路线</button>
-            <button class="map-popup-btn" id="popup-btn-wiki" style="color:var(--neon-blue); font-weight:bold;">查看车站百科</button>
             <button class="map-popup-btn danger" id="popup-btn-clear-status" style="display:none;">清除状态</button>
         </div>
         
@@ -457,9 +449,9 @@
         </div>
 
         <!-- Direct Shortest Path Matrix Modal -->
-        <div class="matrix-modal" id="matrix-modal">
+        <div class="matrix-modal" id="matrix-modal" role="dialog" aria-labelledby="matrix-dialog-title">
             <div class="matrix-header">
-                <span class="matrix-title">站间最少途经站数（含起终点）</span>
+                <span class="matrix-title" id="matrix-dialog-title" tabindex="-1">站间最少途经站数（含起终点）</span>
                 <div class="matrix-header-right">
                     <label class="analysis-filter-group">城市
                         <select id="matrix-city-select" class="analysis-select" aria-label="站间最少站数城市"></select>
@@ -487,9 +479,9 @@
         </div>
         
         <!-- Centrality (Degree / Betweenness) Modal -->
-        <div class="matrix-modal" id="centrality-modal" style="display:none; flex-direction:column;">
+        <div class="matrix-modal" id="centrality-modal" role="dialog" aria-labelledby="centrality-dialog-title" style="display:none; flex-direction:column;">
             <div class="matrix-header" style="flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border-color);">
-                <span class="matrix-title" style="display:flex;align-items:center;gap:8px;">
+                <span class="matrix-title" id="centrality-dialog-title" tabindex="-1" style="display:flex;align-items:center;gap:8px;">
                     车站中心性排行榜
                     <button id="btn-centrality-help-toggle" aria-expanded="false" aria-controls="centrality-help-card" style="background:transparent;border:1px solid var(--border-color);border-radius:4px;color:var(--text-secondary);font-size:10px;padding:2px 8px;cursor:pointer;display:flex;align-items:center;gap:4px;">
                         ❓ 指标说明
@@ -637,7 +629,7 @@
         </div>
 
     <script src="subway_data.js?v=20261115-xiamen-46-v1"></script>
-    <script src="city_extremes_results.js?v=20261115-xiamen-46-v1"></script>
+    <script src="city_extremes_results.js?v=20261115-beijing-v1"></script>
     <script src="mobile-map-interaction.js"></script>
     <script src="topology-rules.js"></script>
     <script src="route-rules.js"></script>
@@ -1519,7 +1511,7 @@
             });
 
             function openDrawer(paneId, title) {
-                if (paneId === "drawer-wiki" || paneId === "drawer-custom-route") {
+                if (paneId === "drawer-custom-route") {
                     drawerTitle.textContent = title;
                 } else {
                     drawerTitle.textContent = (paneId === "drawer-analysis" || paneId === "drawer-roadbook") ? title : title + "设置";
@@ -1714,11 +1706,13 @@
             // Escape is the shared, predictable exit for transient UI layers.
             document.addEventListener("keydown", (e) => {
                 if (e.key !== "Escape") return;
+                const analysisWasOpen = ["matrix-modal", "centrality-modal"].some(id => document.getElementById(id).style.display === "flex");
                 mapPopup.style.display = "none";
                 if (isCustomRouteMode && !leaveCustomRouteMode()) return;
                 closeDrawer();
                 document.getElementById("matrix-modal").style.display = "none";
                 document.getElementById("centrality-modal").style.display = "none";
+                if (analysisWasOpen) document.getElementById("nav-analysis").focus({ preventScroll: true });
             });
 
             // A station menu is a transient editor for the current planning state, not a second data model.
@@ -1753,7 +1747,6 @@
                     btnClear.style.display = "none";
                 }
 
-                // Only show Wiki option if the station explicitly contains wiki metadata
                 const currentData = window.subwayDataMap[selectedCity];
                 const node = currentData ? currentData.nodes.find(n => n.name === stationName) : null;
                 const operationalStatus = getStationOperationalStatus(node, currentData);
@@ -1766,12 +1759,6 @@
                     const button = document.getElementById(id);
                     if (button) button.style.display = operationalStatus ? "none" : "block";
                 });
-                const hasWiki = node && node.wiki;
-                const btnWiki = document.getElementById("popup-btn-wiki");
-                if (btnWiki) {
-                    btnWiki.style.display = hasWiki ? "block" : "none";
-                }
-
                 requestAnimationFrame(() => {
                     const popupRect = mapPopup.getBoundingClientRect();
                     const margin = 12;
@@ -1813,11 +1800,6 @@
                 startCruise();
             });
 
-            document.getElementById("popup-btn-wiki").addEventListener("click", () => {
-                mapPopup.style.display = "none";
-                showStationWiki(clickedStationName);
-            });
-
             document.getElementById("popup-btn-clear-status").addEventListener("click", () => {
                 if (selectedStartStation === clickedStationName) {
                     setStartStation("");
@@ -1830,23 +1812,6 @@
                 mapPopup.style.display = "none";
             });
 
-            // Helper to sanitize LaTeX mathematical notations for web browser view
-            function cleanLatexForWeb(str) {
-                if (typeof str !== 'string') return str;
-                let clean = str;
-                // Normalize multiple backslashes (like \\ or \\\\) to a single backslash
-                clean = clean.replace(/\\+/g, '\\');
-                // Replace standard LaTeX symbols with their unicode equivalents
-                clean = clean.replace(/\\approx/g, '≈');
-                clean = clean.replace(/\\ge/g, '≥');
-                clean = clean.replace(/\\le/g, '≤');
-                // Extract inner text from \text{...}
-                clean = clean.replace(/\\text\{([^}]+)\}/g, '$1');
-                // Remove the LaTeX $ delimiter
-                clean = clean.replace(/\$/g, '');
-                return clean;
-            }
-
             function escapeHtml(value) {
                 return String(value ?? '')
                     .replace(/&/g, '&amp;')
@@ -1858,171 +1823,6 @@
 
             function safeLineColor(value, fallback = 'var(--border-color)') {
                 return /^#[0-9a-f]{3,8}$/i.test(String(value || '')) ? value : fallback;
-            }
-
-            function renderSourceMeta(source, reviewedAt) {
-                if (!source) return '';
-                const url = typeof source.url === 'string' && /^https?:\/\//i.test(source.url)
-                    ? source.url
-                    : '#';
-                const checkedAt = reviewedAt || source.accessedAt || '日期待补充';
-                return `<span class="wiki-source-meta">来源：<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.publisher || source.title || '公开资料')}</a> · 核对 ${escapeHtml(checkedAt)}</span>`;
-            }
-
-            function renderSurroundings(surroundings) {
-                if (!surroundings || typeof surroundings !== 'object') {
-                    return '<div class="wiki-empty-note">该站周边资料正在整理。</div>';
-                }
-
-                const sources = Array.isArray(surroundings.sources) ? surroundings.sources : [];
-                const sourceMap = new Map(sources.map(source => [source.id, source]));
-                const renderDistance = (item) => {
-                    if (item.distanceType === 'map_estimate') {
-                        const parts = [];
-                        if (Number.isFinite(item.walkingDistanceM)) parts.push(`${Math.round(item.walkingDistanceM)} m`);
-                        if (Number.isFinite(item.walkingMinutes)) parts.push(`${Math.round(item.walkingMinutes)} 分钟`);
-                        return `<span class="wiki-distance">${escapeHtml(parts.join(' · ') || '地图估算')} <b>地图估算</b></span>`;
-                    }
-                    if (item.distanceType === 'official') {
-                        const parts = [];
-                        if (Number.isFinite(item.walkingDistanceM)) parts.push(`${Math.round(item.walkingDistanceM)} m`);
-                        if (Number.isFinite(item.walkingMinutes)) parts.push(`${Math.round(item.walkingMinutes)} 分钟`);
-                        return `<span class="wiki-distance">${escapeHtml(parts.join(' · ') || '官方信息')}</span>`;
-                    }
-                    return '<span class="wiki-distance wiki-distance-muted">距离待补充</span>';
-                };
-                const renderItem = (item) => {
-                    const exits = Array.isArray(item.recommendedExits) && item.recommendedExits.length
-                        ? `<span class="wiki-item-meta">建议出口：${escapeHtml(item.recommendedExits.join('、'))}</span>`
-                        : '';
-                    const sourceMeta = (Array.isArray(item.sourceIds) ? item.sourceIds : [])
-                        .map(id => renderSourceMeta(sourceMap.get(id), item.reviewedAt || surroundings.reviewedAt))
-                        .filter(Boolean)
-                        .join('');
-                    return `<article class="wiki-surrounding-card">
-                        <div class="wiki-item-heading"><span class="wiki-item-type">${escapeHtml(item.type || '周边信息')}</span><strong>${escapeHtml(item.name || '未命名地点')}</strong></div>
-                        <p>${escapeHtml(cleanLatexForWeb(item.description || '暂无简介。'))}</p>
-                        <div class="wiki-item-footer">${exits}${renderDistance(item)}</div>
-                        <div class="wiki-source-list">${sourceMeta || '<span class="wiki-source-meta">来源待补充</span>'}</div>
-                    </article>`;
-                };
-
-                const places = Array.isArray(surroundings.places) ? surroundings.places : [];
-                const connections = Array.isArray(surroundings.connections) ? surroundings.connections : [];
-                const placesHtml = places.length
-                    ? places.map(renderItem).join('')
-                    : '<div class="wiki-empty-note">该站周边亮点正在整理。</div>';
-                const connectionsHtml = connections.length
-                    ? connections.map(renderItem).join('')
-                    : '<div class="wiki-empty-note">暂无独立记录的接驳对象。</div>';
-                const status = surroundings.verification === 'verified' ? '已核验' : '待复核';
-
-                return `<section class="wiki-surroundings">
-                    <div class="wiki-surroundings-summary"><div><span class="stat-label">周边亮点</span><strong>${escapeHtml(status)}</strong></div><p>${escapeHtml(surroundings.summary || '暂无周边概览。')}</p></div>
-                    <div class="wiki-section-title">周边亮点</div>
-                    <div class="wiki-surrounding-list">${placesHtml}</div>
-                    <div class="wiki-section-title">出口与接驳</div>
-                    <div class="wiki-surrounding-list">${connectionsHtml}</div>
-                    <div class="wiki-section-title">来源与核对日期</div>
-                    <div class="wiki-source-summary">${sources.map(source => renderSourceMeta(source, surroundings.reviewedAt)).join('') || '<span class="wiki-source-meta">来源待补充</span>'}</div>
-                </section>`;
-            }
-
-            // Renders the station wiki information inside the right drawer pane
-            function showStationWiki(stationName) {
-                const wikiContent = document.getElementById("wiki-content");
-                if (!wikiContent) return;
-                
-                const currentData = window.subwayDataMap[selectedCity];
-                const node = currentData.nodes.find(n => n.name === stationName);
-                if (!node) return;
-                
-                const wiki = node.wiki || {};
-
-                const operationalStatus = wiki.operationalStatus;
-                const operationalStatusHtml = operationalStatus
-                    ? `<div class="stat-box station-operational-status" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px; border-color:var(--station-disabled);">
-                        <span class="stat-label">运营状态</span>
-                        <span class="stat-value" style="font-size:13px; color:var(--station-disabled);">${escapeHtml(operationalStatus.label || "暂停服务")}</span>
-                        <span style="font-size:12px; color:var(--text-secondary); line-height:1.6;">${escapeHtml(operationalStatus.reason || "当前不参与路线计算。")}</span>
-                    </div>`
-                    : "";
-                
-                // Helper to retrieve official color of a line
-                const getLineColor = (lineName) => {
-                    const edge = currentData.edges.find(e => e.line === lineName);
-                    return safeLineColor(edge?.color, 'var(--neon-blue)');
-                };
-                
-                // 1. Description fallback
-                const desc = wiki.desc || `${stationName}站是${currentData.city}地铁线网上的一座重要车站，目前服务于轨道交通线路：${node.lines.join("、")}。`;
-                
-                // 2. Platform configuration
-                const platformStr = wiki.platform || (node.lines.length > 1 ? "地下换乘站台" : "地下岛式站台");
-                
-                // 3. Passenger flow representation
-                let flowStr = wiki.flow;
-                if (!flowStr) {
-                    const lineCount = node.lines.length;
-                    if (lineCount >= 3) {
-                        flowStr = "超级核心枢纽（预估日均 $P \\ge 15.0\\text{ 万人次}$）";
-                    } else if (lineCount === 2) {
-                        flowStr = "重要换乘枢纽（预估日均 $P \\approx 6.5\\text{ 万人次}$）";
-                    } else {
-                        flowStr = "常规服务站点（预估日均 $P \\approx 1.2\\text{ 万人次}$）";
-                    }
-                }
-                
-                // 4. Surrounding features
-                const features = wiki.features || "本站交通组织有序，站内设有完备的安全设施，出入口可快捷直达周边主要街区。";
-                const surroundingsHtml = wiki.surroundings
-                    ? renderSurroundings(wiki.surroundings)
-                    : `<div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px;">
-                        <span class="stat-label">设施与周边</span>
-                        <span style="font-size:12px; color:var(--text-secondary); line-height:1.5; margin-top:4px;">${escapeHtml(cleanLatexForWeb(features))}</span>
-                    </div>`;
-                
-                // 5. Naming history - DO NOT FABRICATE (only show if explicitly provided)
-                let namingHtml = "";
-                if (wiki.history) {
-                    namingHtml = `
-                        <div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px; border:1px solid rgba(255, 105, 180, 0.2); background:rgba(255, 105, 180, 0.02);">
-                            <span class="stat-label" style="font-weight:bold; color:var(--neon-pink);">命名历史渊源</span>
-                            <span style="font-size:12px; color:var(--text-secondary); line-height:1.6; margin-top:4px;">${escapeHtml(cleanLatexForWeb(wiki.history))}</span>
-                        </div>
-                    `;
-                }
-                
-                wikiContent.innerHTML = `
-                    ${operationalStatusHtml}
-                    <div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px;">
-                        <span class="stat-label" style="font-weight:bold; color:var(--neon-blue);">车站概述</span>
-                        <span style="font-size:12px; color:var(--text-primary); line-height:1.6; margin-top:4px;">${escapeHtml(cleanLatexForWeb(desc))}</span>
-                    </div>
-                    
-                    <div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px;">
-                        <span class="stat-label">站台形式</span>
-                        <span class="stat-value" style="font-size:13px; color:var(--neon-pink);">${escapeHtml(cleanLatexForWeb(platformStr))}</span>
-                    </div>
-                    
-                    <div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px;">
-                        <span class="stat-label">客流量级</span>
-                        <span class="stat-value" style="font-size:13px; color:var(--text-primary);">${escapeHtml(cleanLatexForWeb(flowStr))}</span>
-                    </div>
-                    
-                    <div class="stat-box" style="flex-direction:column; align-items:flex-start; text-align:left; padding:12px; gap:4px;">
-                        <span class="stat-label">途经线路</span>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-                            ${node.lines.map(line => `<span class="line-badge" style="background-color:${getLineColor(line)};">${escapeHtml(line)}</span>`).join("")}
-                        </div>
-                    </div>
-                    
-                    ${surroundingsHtml}
-                    
-                    ${namingHtml}
-                `;
-                
-                openDrawer("drawer-wiki", stationName);
             }
 
             // Selection helpers update both the visual marker and the matching text input.
@@ -3885,6 +3685,7 @@
                     centralitySortAsc = false;
                 }
                 document.getElementById("centrality-modal").style.display = "flex";
+                document.getElementById("centrality-dialog-title").focus({ preventScroll: true });
                 renderCentralityTable();
                 if (centralityLastSelection?.city === selectedCity) {
                     document.getElementById("centrality-body").scrollTo(centralityLastSelection.left, centralityLastSelection.top);
@@ -3893,6 +3694,7 @@
 
             document.getElementById("btn-centrality-close").addEventListener("click", () => {
                 document.getElementById("centrality-modal").style.display = "none";
+                document.getElementById("nav-analysis").focus({ preventScroll: true });
             });
 
             document.querySelectorAll('input[name="centrality-space"]').forEach(radio => {
@@ -4228,11 +4030,13 @@
                 populateAnalysisCities("matrix-city-select", matrixSelectedCity);
                 populateMatrixStations();
                 document.getElementById("matrix-modal").style.display = "flex";
+                document.getElementById("matrix-dialog-title").focus({ preventScroll: true });
                 renderMatrix();
             }
 
             document.getElementById("btn-matrix-close").addEventListener("click", () => {
                 document.getElementById("matrix-modal").style.display = "none";
+                document.getElementById("nav-analysis").focus({ preventScroll: true });
             });
 
             document.getElementById("btn-open-matrix").addEventListener("click", openMatrixModal);
@@ -4377,7 +4181,7 @@
                 const routeEdges = entry.edges || entry.city.edges;
                 const routeDistanceKm = calculateRouteDistanceKm(result.path_edges, routeEdges);
                 const completionNote = entry.timedOutStarts > 0
-                    ? `${sourceNote}已扫描 ${entry.completed}/${entry.total} 个起点；部分起点受时间预算限制，展示当前最佳路线。`
+                    ? `${sourceNote}已扫描 ${entry.completed}/${entry.total} 个起点；其中 ${entry.timedOutStarts} 个达到搜索时限，展示当前最佳路线，未证明全局最优。`
                     : `${sourceNote}已完成 ${entry.total} 个起点扫描。`;
 
                 cityExtremesStatus.textContent = completionNote;
