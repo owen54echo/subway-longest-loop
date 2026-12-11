@@ -222,6 +222,28 @@ def apply_chongqing_line15(nodes, edges):
         edges.append(add_edge_distance({"u": u, "v": v, "line": "15号线", "color": CHONGQING_LINE_15_COLOR}, nodes))
 
 
+def apply_tianjin_line8(nodes, edges):
+    """The former Line 6 phase II now belongs to the through-running Line 8."""
+    with open(os.path.join(PROJECT_DIR, 'data', 'tianjin-line-8.json'), encoding='utf-8') as file:
+        spec = json.load(file)
+    stations = spec['stations']
+    former_phase2 = {station['name'] for station in stations[21:]}
+    for station in stations:
+        node = nodes.setdefault(station['name'], {**station, 'lines': []})
+        if station['name'] in former_phase2 and station['name'] != '渌水道':
+            node['lines'] = [line for line in node['lines'] if line != '6号线']
+        if '8号线' not in node['lines']:
+            node['lines'].append('8号线')
+        if station['name'] == '天津大学六里台':
+            node['transferNote'] = '7号线与8号线目前需出站换乘，站内换乘通道尚未开通。'
+    edges[:] = [edge for edge in edges if edge.get('line') != '8号线' and not (
+        edge.get('line') == '6号线' and edge['u'] in former_phase2 and edge['v'] in former_phase2
+    )]
+    for left, right in zip(stations, stations[1:]):
+        edges.append(add_edge_distance({'u': left['name'], 'v': right['name'],
+                                       'line': '8号线', 'color': spec['color']}, nodes))
+
+
 def apply_xiamen_lines_4_6(nodes, edges):
     """Include the confirmed passenger trial sections, excluding skipped stations."""
     with open(os.path.join(PROJECT_DIR, 'data', 'xiamen-lines-4-6.json'), encoding='utf-8') as file:
@@ -809,6 +831,8 @@ def main():
             apply_chongqing_line15(nodes, edges)
         elif key == "chengdu":
             exclude_chengdu_lujia_unopened(nodes, edges)
+        elif key == "tianjin":
+            apply_tianjin_line8(nodes, edges)
         elif key == "xiamen":
             apply_xiamen_lines_4_6(nodes, edges)
 

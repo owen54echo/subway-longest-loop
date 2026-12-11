@@ -77064,7 +77064,8 @@ window.subwayDataMap = {
         "lat": 39.1052,
         "lines": [
           "1号线",
-          "5号线"
+          "5号线",
+          "8号线"
         ],
         "wiki": {
           "desc": "下瓦房站是天津市地铁线网的重要站点，目前服务于轨道交通：1号线、5号线。",
@@ -77092,7 +77093,8 @@ window.subwayDataMap = {
         "lng": 117.232283,
         "lat": 39.089216,
         "lines": [
-          "1号线"
+          "1号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.232283:39.089216"
       },
@@ -77613,7 +77615,8 @@ window.subwayDataMap = {
         "lng": 117.188,
         "lat": 39.1122,
         "lines": [
-          "3号线"
+          "3号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.188000:39.112200"
       },
@@ -78630,7 +78633,8 @@ window.subwayDataMap = {
         "lng": 117.149365,
         "lat": 39.11653,
         "lines": [
-          "6号线"
+          "6号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.149365:39.116530"
       },
@@ -78813,7 +78817,8 @@ window.subwayDataMap = {
         "lng": 117.270007,
         "lat": 39.045553,
         "lines": [
-          "6号线"
+          "6号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.270007:39.045553"
       },
@@ -78824,7 +78829,7 @@ window.subwayDataMap = {
         "lng": 117.277584,
         "lat": 39.030276,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.277584:39.030276"
       },
@@ -78835,7 +78840,7 @@ window.subwayDataMap = {
         "lng": 117.284097,
         "lat": 39.019941,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.284097:39.019941"
       },
@@ -78846,7 +78851,7 @@ window.subwayDataMap = {
         "lng": 117.289639,
         "lat": 39.011383,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.289639:39.011383"
       },
@@ -78857,7 +78862,7 @@ window.subwayDataMap = {
         "lng": 117.308574,
         "lat": 38.992667,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.308574:38.992667"
       },
@@ -78868,7 +78873,7 @@ window.subwayDataMap = {
         "lng": 117.322181,
         "lat": 38.988951,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.322181:38.988951"
       },
@@ -78879,7 +78884,7 @@ window.subwayDataMap = {
         "lng": 117.341553,
         "lat": 38.982799,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.341553:38.982799"
       },
@@ -78890,7 +78895,7 @@ window.subwayDataMap = {
         "lng": 117.360346,
         "lat": 38.981306,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.360346:38.981306"
       },
@@ -78901,7 +78906,7 @@ window.subwayDataMap = {
         "lng": 117.373829,
         "lat": 38.980612,
         "lines": [
-          "6号线"
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.373829:38.980612"
       },
@@ -78923,9 +78928,11 @@ window.subwayDataMap = {
         "lng": 117.179632,
         "lat": 39.11284,
         "lines": [
-          "7号线"
+          "7号线",
+          "8号线"
         ],
-        "stationId": "tianjin:geo:117.179632:39.112840"
+        "stationId": "tianjin:geo:117.179632:39.112840",
+        "transferNote": "7号线与8号线目前需出站换乘，站内换乘通道尚未开通。"
       },
       {
         "name": "南开大学八里台",
@@ -79372,7 +79379,8 @@ window.subwayDataMap = {
         "lng": 117.227425,
         "lat": 39.063683,
         "lines": [
-          "10号线"
+          "10号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.227425:39.063683"
       },
@@ -79460,7 +79468,8 @@ window.subwayDataMap = {
         "lng": 117.233517,
         "lat": 39.082621,
         "lines": [
-          "11号线"
+          "11号线",
+          "8号线"
         ],
         "stationId": "tianjin:geo:117.233517:39.082621"
       },
@@ -79628,6 +79637,160 @@ window.subwayDataMap = {
           "津静线"
         ],
         "stationId": "tianjin:geo:117.079724:38.949306"
+      },
+      {
+        "name": "中北",
+        "lng": 117.090378,
+        "lat": 39.125597,
+        "x": 12,
+        "y": 891,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.090378:39.125597"
+      },
+      {
+        "name": "福姜路",
+        "lng": 117.104957,
+        "lat": 39.128846,
+        "x": 55,
+        "y": 894,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.104957:39.128846"
+      },
+      {
+        "name": "南泥湾路",
+        "lng": 117.117734,
+        "lat": 39.132037,
+        "x": 98,
+        "y": 897,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.117734:39.132037"
+      },
+      {
+        "name": "乐山道",
+        "lng": 117.122618,
+        "lat": 39.127913,
+        "x": 141,
+        "y": 900,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.122618:39.127913"
+      },
+      {
+        "name": "绿水公园",
+        "lng": 117.13172,
+        "lat": 39.119041,
+        "x": 184,
+        "y": 903,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.131720:39.119041"
+      },
+      {
+        "name": "兰坪路",
+        "lng": 117.138192,
+        "lat": 39.115358,
+        "x": 227,
+        "y": 906,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.138192:39.115358"
+      },
+      {
+        "name": "南丰路",
+        "lng": 117.164432,
+        "lat": 39.114563,
+        "x": 374,
+        "y": 975,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.164432:39.114563"
+      },
+      {
+        "name": "成都道",
+        "lng": 117.191569,
+        "lat": 39.10647,
+        "x": 658,
+        "y": 1054,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.191569:39.106470"
+      },
+      {
+        "name": "马场道",
+        "lng": 117.203142,
+        "lat": 39.105486,
+        "x": 706,
+        "y": 1064,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.203142:39.105486"
+      },
+      {
+        "name": "人民公园",
+        "lng": 117.213863,
+        "lat": 39.103909,
+        "x": 754,
+        "y": 1074,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.213863:39.103909"
+      },
+      {
+        "name": "湘江道",
+        "lng": 117.231068,
+        "lat": 39.100493,
+        "x": 838,
+        "y": 1142,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.231068:39.100493"
+      },
+      {
+        "name": "梅江道东",
+        "lng": 117.232183,
+        "lat": 39.068904,
+        "x": 754,
+        "y": 1392,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.232183:39.068904"
+      },
+      {
+        "name": "沂山路",
+        "lng": 117.238617,
+        "lat": 39.053872,
+        "x": 824,
+        "y": 1516,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.238617:39.053872"
+      },
+      {
+        "name": "长泰河东",
+        "lng": 117.25368,
+        "lat": 39.053263,
+        "x": 907,
+        "y": 1561,
+        "lines": [
+          "8号线"
+        ],
+        "stationId": "tianjin:geo:117.253680:39.053263"
       }
     ],
     "edges": [
@@ -80864,62 +81027,6 @@ window.subwayDataMap = {
         "straightLengthKm": 1.318
       },
       {
-        "u": "渌水道",
-        "v": "双港",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.82
-      },
-      {
-        "u": "双港",
-        "v": "景荷道",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.28
-      },
-      {
-        "u": "景荷道",
-        "v": "景荔道",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.065
-      },
-      {
-        "u": "景荔道",
-        "v": "天津大学北洋园校区",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 2.647
-      },
-      {
-        "u": "天津大学北洋园校区",
-        "v": "海河教育园区",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.246
-      },
-      {
-        "u": "海河教育园区",
-        "v": "南开大学津南校区",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.809
-      },
-      {
-        "u": "南开大学津南校区",
-        "v": "和慧南路",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.633
-      },
-      {
-        "u": "和慧南路",
-        "v": "咸水沽西",
-        "line": "6号线",
-        "color": "#A61D7F",
-        "straightLengthKm": 1.168
-      },
-      {
         "u": "鼓楼",
         "v": "福安大街",
         "line": "7号线",
@@ -81457,6 +81564,209 @@ window.subwayDataMap = {
         "line": "津静线",
         "color": "#E4A8A3",
         "straightLengthKm": 2.826
+      },
+      {
+        "u": "中北",
+        "v": "福姜路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.308
+      },
+      {
+        "u": "福姜路",
+        "v": "南泥湾路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.158
+      },
+      {
+        "u": "南泥湾路",
+        "v": "乐山道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.623
+      },
+      {
+        "u": "乐山道",
+        "v": "绿水公园",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.261
+      },
+      {
+        "u": "绿水公园",
+        "v": "兰坪路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.692
+      },
+      {
+        "u": "兰坪路",
+        "v": "鞍山西道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.973
+      },
+      {
+        "u": "鞍山西道",
+        "v": "南丰路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.318
+      },
+      {
+        "u": "南丰路",
+        "v": "天津大学六里台",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.325
+      },
+      {
+        "u": "天津大学六里台",
+        "v": "西康路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.725
+      },
+      {
+        "u": "西康路",
+        "v": "成都道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.708
+      },
+      {
+        "u": "成都道",
+        "v": "马场道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.005
+      },
+      {
+        "u": "马场道",
+        "v": "人民公园",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.942
+      },
+      {
+        "u": "人民公园",
+        "v": "下瓦房",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.792
+      },
+      {
+        "u": "下瓦房",
+        "v": "湘江道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.878
+      },
+      {
+        "u": "湘江道",
+        "v": "土城",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.258
+      },
+      {
+        "u": "土城",
+        "v": "澧水道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.741
+      },
+      {
+        "u": "澧水道",
+        "v": "梅江道东",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.53
+      },
+      {
+        "u": "梅江道东",
+        "v": "南珠桥",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 0.711
+      },
+      {
+        "u": "南珠桥",
+        "v": "沂山路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.457
+      },
+      {
+        "u": "沂山路",
+        "v": "长泰河东",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.302
+      },
+      {
+        "u": "长泰河东",
+        "v": "渌水道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.65
+      },
+      {
+        "u": "渌水道",
+        "v": "双港",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.82
+      },
+      {
+        "u": "双港",
+        "v": "景荷道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.28
+      },
+      {
+        "u": "景荷道",
+        "v": "景荔道",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.065
+      },
+      {
+        "u": "景荔道",
+        "v": "天津大学北洋园校区",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 2.647
+      },
+      {
+        "u": "天津大学北洋园校区",
+        "v": "海河教育园区",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.246
+      },
+      {
+        "u": "海河教育园区",
+        "v": "南开大学津南校区",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.809
+      },
+      {
+        "u": "南开大学津南校区",
+        "v": "和慧南路",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.633
+      },
+      {
+        "u": "和慧南路",
+        "v": "咸水沽西",
+        "line": "8号线",
+        "color": "#793E8C",
+        "straightLengthKm": 1.168
       }
     ]
   },
