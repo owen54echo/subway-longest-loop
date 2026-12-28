@@ -23394,6 +23394,19 @@ window.subwayDataMap = {
         "stationId": "guangzhou:geo:113.276905:23.139424"
       },
       {
+        "name": "淘金",
+        "x": 1289,
+        "y": 769,
+        "lng": 113.286549,
+        "lat": 23.136365,
+        "lines": [
+          "5号线"
+        ],
+        "stationId": "guangzhou:geo:113.286549:23.136365",
+        "walkTo": "建设六马路",
+        "transferNote": "可经站内通道步行至建设六马路站换乘，列车不直通。"
+      },
+      {
         "name": "区庄",
         "x": 1360,
         "y": 769,
@@ -26686,19 +26699,6 @@ window.subwayDataMap = {
         "stationId": "guangzhou:geo:113.055173:23.145710"
       },
       {
-        "name": "建设六马路(淘金)",
-        "x": 1289,
-        "y": 769,
-        "lng": 113.286549,
-        "lat": 23.136365,
-        "lines": [
-          "5号线",
-          "12号线",
-          "13号线"
-        ],
-        "stationId": "guangzhou:geo:113.286549:23.136365"
-      },
-      {
         "name": "景泰",
         "lng": 113.275958,
         "lat": 23.174517,
@@ -26873,6 +26873,20 @@ window.subwayDataMap = {
         "x": 1692,
         "y": 893,
         "stationId": "guangzhou:geo:113.355370:23.124474"
+      },
+      {
+        "name": "建设六马路",
+        "lng": 113.285217,
+        "lat": 23.131691,
+        "lines": [
+          "12号线",
+          "13号线"
+        ],
+        "walkTo": "淘金",
+        "transferNote": "可经站内通道步行至淘金站换乘，列车不直通。",
+        "x": 1289,
+        "y": 805,
+        "stationId": "guangzhou:geo:113.285217:23.131691"
       }
     ],
     "edges": [
@@ -27683,13 +27697,13 @@ window.subwayDataMap = {
       },
       {
         "u": "小北",
-        "v": "建设六马路(淘金)",
+        "v": "淘金",
         "line": "5号线",
         "color": "#C5003E",
         "straightLengthKm": 1.043
       },
       {
-        "u": "建设六马路(淘金)",
+        "u": "淘金",
         "v": "区庄",
         "line": "5号线",
         "color": "#C5003E",
@@ -30021,17 +30035,17 @@ window.subwayDataMap = {
       },
       {
         "u": "麓湖",
-        "v": "建设六马路(淘金)",
+        "v": "建设六马路",
         "line": "12号线",
         "color": "#0F4524",
-        "straightLengthKm": 1.008
+        "straightLengthKm": 1.426
       },
       {
-        "u": "建设六马路(淘金)",
+        "u": "建设六马路",
         "v": "烈士陵园",
         "line": "12号线",
         "color": "#0F4524",
-        "straightLengthKm": 1.078
+        "straightLengthKm": 0.556
       },
       {
         "u": "烈士陵园",
@@ -30119,17 +30133,17 @@ window.subwayDataMap = {
       },
       {
         "u": "仓边路",
-        "v": "建设六马路(淘金)",
+        "v": "建设六马路",
         "line": "13号线",
         "color": "#818530",
-        "straightLengthKm": 1.599
+        "straightLengthKm": 1.351
       },
       {
-        "u": "建设六马路(淘金)",
+        "u": "建设六马路",
         "v": "执信",
         "line": "13号线",
         "color": "#818530",
-        "straightLengthKm": 1.071
+        "straightLengthKm": 1.022
       },
       {
         "u": "执信",

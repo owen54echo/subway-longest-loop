@@ -14,5 +14,5 @@
 
 广州、杭州新增站位来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。原始对象类型、编号与数据时间见 JSON。由 WGS84 近似换算到项目坐标，示意图人工布点。
 
-- [广州](https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11161558.html) 建设六马路与淘金站内换乘，按一个换乘点处理，沿用淘金坐标，不包含步行时间。[12 号线站序](https://ep.ycwb.com/epaper/gdjs/h5/html5/2026-07/07/content_1163_757943.htm)及[13 号线站名](https://ep.ycwb.com/epaper/gdjs/html/2026-09/08/content_1164_765127.htm)。
+- [广州](https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11161558.html) 建设六马路与淘金站内换乘，地图分别设站，路径搜索按站内步行换乘处理，不包含步行时间。[12 号线站序](https://ep.ycwb.com/epaper/gdjs/h5/html5/2026-07/07/content_1163_757943.htm)及[13 号线站名](https://ep.ycwb.com/epaper/gdjs/html/2026-09/08/content_1164_765127.htm)。
 - [杭州](https://ori.hangzhou.com.cn/ornews/content/2026-12/26/content_9443529.htm) 直通车按 10 号线一条线路计算，不模拟短交路。[德清段](https://www.shobserver.cn/staticsg/res/html/web/newsDetail.html?id=1170592)按试运行公布的 9 站，含八字桥、下渚湖、舞阳，不含预留狮子山。试乘范围不等同于首日运营范围。

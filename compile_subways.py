@@ -237,15 +237,13 @@ def apply_december_network(key, nodes, edges):
                 for end in ('u', 'v'):
                     if edge[end] == old:
                         edge[end] = new
-    # Some feeds expose the connecting platforms as a second station.
-    if key == 'guangzhou' and '建设六马路' in nodes and '建设六马路(淘金)' in nodes:
-        del nodes['建设六马路']
-        for edge in edges:
-            for end in ('u', 'v'):
-                if edge[end] == '建设六马路':
-                    edge[end] = '建设六马路(淘金)'
     for name, (lng, lat) in spec['stations'].items():
         nodes.setdefault(name, dict(name=name, lng=lng, lat=lat, lines=[]))
+    if 'walk' in spec:
+        a, b = spec['walk']
+        for name, other in [(a, b), (b, a)]:
+            nodes[name]['walkTo'] = other
+            nodes[name]['transferNote'] = f'可经站内通道步行至{other}站换乘，列车不直通。'
     for name, (x, y) in spec['layout'].items():
         if name in nodes:
             nodes[name].update(x=x, y=y)

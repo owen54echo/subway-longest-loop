@@ -45,8 +45,8 @@ assert.equal(qingdao.nodes.filter(n=>n.lines.includes('2号线')).length,33);
 assert(!ningbo.nodes.some(n=>n.name==='慈溪火车站'));
 assert.deepEqual(ningbo.nodes.filter(n=>n.lines.includes('10号线') && n.lines.length>1).map(n=>n.name).sort(),['梅堰','孔浦','骆兴','永茂路'].sort());
 const {guangzhou,hangzhou} = app.subwayDataMap;
-assert.deepEqual(guangzhou.nodes.find(n=>n.name==='建设六马路(淘金)').lines.slice().sort(),['5号线','12号线','13号线'].sort());
-assert(!guangzhou.nodes.some(n=>['淘金','建设六马路'].includes(n.name)));
+assert.deepEqual(guangzhou.nodes.find(n=>n.name==='建设六马路').lines.slice().sort(),['12号线','13号线']);
+assert.deepEqual(guangzhou.nodes.find(n=>n.name==='淘金').lines,['5号线']);
 assert(!hangzhou.nodes.some(n=>n.name==='狮子山'));
 for (const [city,line,count] of [[guangzhou,'12号线',25],[guangzhou,'13号线',34],[hangzhou,'10号线',25]]) {
     const edges = city.edges.filter(e=>e.line===line);

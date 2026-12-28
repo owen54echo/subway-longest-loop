@@ -25,6 +25,18 @@
             group.lines.forEach(line => lineAliasToLogical.set(line, group.name));
         }
 
+        // Contract the passage only for ride planning. Never mark it as through service.
+        const throughNames = new Set(logicalToMapStations.keys());
+        const walkingPairs = [];
+        for (const node of nodes) {
+            if (!node.walkTo || unavailableStations.has(node.name) || unavailableStations.has(node.walkTo)) continue;
+            if (aliasToLogical.has(node.name) || !nodes.some(n => n.name === node.walkTo && n.walkTo === node.name)) continue;
+            const pair = [node.name, node.walkTo].sort();
+            const name = pair.join(' ↔ ');
+            walkingPairs.push(pair);
+            logicalToMapStations.set(name, pair);
+            pair.forEach(station => aliasToLogical.set(station, name));
+        }
         const normalizeStation = station => aliasToLogical.get(station) || station;
         const normalizeLine = line => lineAliasToLogical.get(line) || line;
         const logicalNodesByName = new Map();
@@ -46,10 +58,10 @@
         function createCalculationEdge(edge) {
             const u = normalizeStation(edge.u);
             const v = normalizeStation(edge.v);
-            const throughServiceGroups = [...new Set([u, v].filter(name => logicalToMapStations.has(name)))];
+            const throughServiceGroups = [...new Set([u, v].filter(name => throughNames.has(name)))];
             const throughServiceEndpointGroups = Object.fromEntries(
                 [edge.u, edge.v]
-                    .filter(station => logicalToMapStations.has(normalizeStation(station)))
+                    .filter(station => throughNames.has(normalizeStation(station)))
                     .map(station => [station, normalizeStation(station)])
             );
             return {
@@ -130,6 +142,12 @@
             edges: calculationEdges,
             normalizeStation,
             normalizeLine,
+            walkingPairs,
+            isWalk: (a,b) => a !== b && walkingPairs.some(pair => pair.includes(a) && pair.includes(b)),
+            platformName(name, edge) {
+                if (!edge || !logicalToMapStations.has(name) || throughNames.has(name)) return name;
+                return edge.u === name ? edge.mapU : edge.mapV;
+            },
             getMapStationNames,
             getMapSegments,
             isStationUnavailable: station => unavailableStations.has(station),
