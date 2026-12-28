@@ -222,6 +222,38 @@ def apply_chongqing_line15(nodes, edges):
         edges.append(add_edge_distance({"u": u, "v": v, "line": "15号线", "color": CHONGQING_LINE_15_COLOR}, nodes))
 
 
+def apply_december_network(key, nodes, edges):
+    with open(os.path.join(PROJECT_DIR, 'data', 'december-network.json'), encoding='utf-8') as file:
+        spec = json.load(file).get(key)
+    if not spec:
+        return
+    for old, new in spec['rename'].items():
+        if old in nodes:
+            if new in nodes:
+                raise ValueError(f'Duplicate renamed station {new}')
+            nodes[new] = nodes.pop(old)
+            nodes[new]['name'] = new
+            for edge in edges:
+                for end in ('u', 'v'):
+                    if edge[end] == old:
+                        edge[end] = new
+    for name, (lng, lat) in spec['stations'].items():
+        nodes.setdefault(name, dict(name=name, lng=lng, lat=lat, lines=[]))
+    for name, (x, y) in spec['layout'].items():
+        if name in nodes:
+            nodes[name].update(x=x, y=y)
+    for line, sequence in spec['lines'].items():
+        color = next((e['color'] for e in edges if e['line'] == line), spec['colors'].get(line))
+        if not color:
+            raise ValueError(f'Missing color {line}')
+        for name in sequence:
+            if line not in nodes[name]['lines']:
+                nodes[name]['lines'].append(line)
+        edges[:] = [e for e in edges if not (e['line'] == line and e['u'] in sequence and e['v'] in sequence)]
+        for u, v in zip(sequence, sequence[1:]):
+            edges.append(add_edge_distance(dict(u=u, v=v, line=line, color=color), nodes))
+
+
 def apply_tianjin_line8(nodes, edges):
     """The former Line 6 phase II now belongs to the through-running Line 8."""
     with open(os.path.join(PROJECT_DIR, 'data', 'tianjin-line-8.json'), encoding='utf-8') as file:
@@ -836,6 +868,7 @@ def main():
         elif key == "xiamen":
             apply_xiamen_lines_4_6(nodes, edges)
 
+        apply_december_network(key, nodes, edges)
         attach_station_ids(key, nodes)
         compiled_data[key] = {
             "city": c["name"],
