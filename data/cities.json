@@ -6,7 +6,7 @@
   {"key": "wuhan", "name": "武汉市", "adcode": "4201", "pinyin": "wuhan"},
   {"key": "chengdu", "name": "成都市", "adcode": "5101", "pinyin": "chengdu"},
   {"key": "chongqing", "name": "重庆市", "adcode": "5000", "pinyin": "chongqing"},
-  {"key": "hangzhou", "name": "杭州市（含绍兴、海宁）", "adcode": "3301", "pinyin": "hangzhou"},
+  {"key": "hangzhou", "name": "杭州市（含绍兴、海宁、德清）", "adcode": "3301", "pinyin": "hangzhou"},
   {"key": "nanjing", "name": "南京市", "adcode": "3201", "pinyin": "nanjing"},
   {"key": "xian", "name": "西安市", "adcode": "6101", "pinyin": "xian"},
   {"key": "zhengzhou", "name": "郑州市", "adcode": "4101", "pinyin": "zhengzhou"},
@@ -31,7 +31,7 @@
     "name": "宁波市",
     "adcode": "3302",
     "pinyin": "ningbo",
-    "operational_lines": ["1号线", "2号线", "3号线", "4号线", "5号线", "6号线", "7号线", "8号线", "12号线"]
+    "operational_lines": ["1号线", "2号线", "3号线", "4号线", "5号线", "6号线", "7号线", "8号线", "10号线", "12号线"]
   },
   {
     "key": "changsha",

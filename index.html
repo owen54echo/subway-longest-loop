@@ -628,8 +628,8 @@
             <div class="share-large-viewer-scroll"><img id="share-large-viewer-image" alt="完整路线大图"></div>
         </div>
 
-    <script src="subway_data.js?v=20261228-network-v1"></script>
-    <script src="city_extremes_results.js?v=20261228-network-v1"></script>
+    <script src="subway_data.js?v=20261230-network-preview"></script>
+    <script src="city_extremes_results.js?v=20261230-network-preview"></script>
     <script src="mobile-map-interaction.js"></script>
     <script src="topology-rules.js"></script>
     <script src="route-rules.js"></script>
@@ -4345,7 +4345,7 @@
                     try {
                         if (!geographicDataPromises.has(requestedCity)) {
                             const file = requestedCity === "guangzhou" ? "guangfo" : requestedCity;
-                            geographicDataPromises.set(requestedCity, fetch(`data/geometry/${file}.json?v=20261228-network-v1`).then(response => {
+                            geographicDataPromises.set(requestedCity, fetch(`data/geometry/${file}.json?v=20261230-network-preview`).then(response => {
                                 if (!response.ok) throw new Error("地理走向数据加载失败");
                                 return response.json();
                             }));

@@ -67,7 +67,7 @@
             try {
                 if(!cache.has(city)) {
                     const file=city==='guangzhou'?'guangfo':city;
-                    cache.set(city,fetch(`data/geometry/${file}.json?v=20261228-network-v1`).then(r=>{if(!r.ok) throw new Error('数据加载失败');return r.json();}));
+                    cache.set(city,fetch(`data/geometry/${file}.json?v=20261230-network-preview`).then(r=>{if(!r.ok) throw new Error('数据加载失败');return r.json();}));
                 }
                 const data=await cache.get(city); if(current!==requestId) return;
                 geometry=data; lineSelect.value=''; render();
