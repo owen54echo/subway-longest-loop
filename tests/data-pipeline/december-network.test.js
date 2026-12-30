@@ -47,8 +47,14 @@ assert.deepEqual(ningbo.nodes.filter(n=>n.lines.includes('10号线') && n.lines.
 const {guangzhou,hangzhou} = app.subwayDataMap;
 assert.deepEqual(guangzhou.nodes.find(n=>n.name==='建设六马路').lines.slice().sort(),['12号线','13号线']);
 assert.deepEqual(guangzhou.nodes.find(n=>n.name==='淘金').lines,['5号线']);
-assert(!hangzhou.nodes.some(n=>n.name==='狮子山'));
-for (const [city,line,count] of [[guangzhou,'12号线',25],[guangzhou,'13号线',34],[hangzhou,'10号线',25]]) {
+assert.deepEqual(guangzhou.nodes.find(n=>n.name==='官桥').lines,['4号线']);
+assert(!guangzhou.edges.some(e=>e.line==='4号线' && [e.u,e.v].includes('新造') && [e.u,e.v].includes('石碁')));
+const shapes = require('../../data/geometry/guangfo.json');
+assert.deepEqual(shapes.segments['4号线\t新造\t官桥'].points.at(-1),shapes.positions['官桥']);
+assert.deepEqual(shapes.segments['4号线\t官桥\t石碁'].points[0],shapes.positions['官桥']);
+assert(!hangzhou.nodes.some(n=>['狮子山','八字桥','下渚湖','舞阳'].includes(n.name)));
+assert(hangzhou.edges.some(e=>e.line==='10号线' && e.u==='启航路' && e.v==='地信小镇'));
+for (const [city,line,count] of [[guangzhou,'12号线',25],[guangzhou,'13号线',34],[hangzhou,'10号线',22]]) {
     const edges = city.edges.filter(e=>e.line===line);
     assert.equal(edges.length,count-1);
     assert.equal(new Set(edges.map(e=>e.color)).size,1);

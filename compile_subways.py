@@ -227,6 +227,12 @@ def apply_december_network(key, nodes, edges):
         spec = json.load(file).get(key)
     if not spec:
         return
+    # Opening-day express stops without passenger service.
+    skipped = set(spec.get('skipped', []))
+    if skipped:
+        edges[:] = [e for e in edges if e['u'] not in skipped and e['v'] not in skipped]
+        for station in skipped:
+            nodes.pop(station, None)
     for old, new in spec['rename'].items():
         if old in nodes:
             if new in nodes:
@@ -239,6 +245,8 @@ def apply_december_network(key, nodes, edges):
                         edge[end] = new
     for name, (lng, lat) in spec['stations'].items():
         nodes.setdefault(name, dict(name=name, lng=lng, lat=lat, lines=[]))
+    if key == 'guangzhou':
+        nodes['官桥']['transferNote'] = '可接驳广东城际官桥北站。'
     if 'walk' in spec:
         a, b = spec['walk']
         for name, other in [(a, b), (b, a)]:

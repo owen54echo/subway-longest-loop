@@ -26887,6 +26887,18 @@ window.subwayDataMap = {
         "x": 1289,
         "y": 805,
         "stationId": "guangzhou:geo:113.285217:23.131691"
+      },
+      {
+        "name": "官桥",
+        "lng": 113.444358,
+        "lat": 22.980925,
+        "lines": [
+          "4号线"
+        ],
+        "transferNote": "可接驳广东城际官桥北站。",
+        "x": 1887,
+        "y": 1273,
+        "stationId": "guangzhou:geo:113.444358:22.980925"
       }
     ],
     "edges": [
@@ -27547,13 +27559,6 @@ window.subwayDataMap = {
         "line": "4号线",
         "color": "#018237",
         "straightLengthKm": 2.302
-      },
-      {
-        "u": "新造",
-        "v": "石碁",
-        "line": "4号线",
-        "color": "#018237",
-        "straightLengthKm": 9.373
       },
       {
         "u": "石碁",
@@ -30193,6 +30198,20 @@ window.subwayDataMap = {
         "line": "13号线",
         "color": "#818530",
         "straightLengthKm": 0.886
+      },
+      {
+        "u": "新造",
+        "v": "官桥",
+        "line": "4号线",
+        "color": "#018237",
+        "straightLengthKm": 6.017
+      },
+      {
+        "u": "官桥",
+        "v": "石碁",
+        "line": "4号线",
+        "color": "#018237",
+        "straightLengthKm": 3.388
       }
     ]
   },
@@ -60393,39 +60412,6 @@ window.subwayDataMap = {
         "stationId": "hangzhou:geo:120.076572:30.450716"
       },
       {
-        "name": "八字桥",
-        "lng": 120.034401,
-        "lat": 30.471496,
-        "lines": [
-          "10号线"
-        ],
-        "x": 914,
-        "y": -153,
-        "stationId": "hangzhou:geo:120.034401:30.471496"
-      },
-      {
-        "name": "下渚湖",
-        "lng": 120.01155,
-        "lat": 30.488536,
-        "lines": [
-          "10号线"
-        ],
-        "x": 872,
-        "y": -199,
-        "stationId": "hangzhou:geo:120.011550:30.488536"
-      },
-      {
-        "name": "舞阳",
-        "lng": 119.975658,
-        "lat": 30.505735,
-        "lines": [
-          "10号线"
-        ],
-        "x": 830,
-        "y": -245,
-        "stationId": "hangzhou:geo:119.975658:30.505735"
-      },
-      {
         "name": "地信小镇",
         "lng": 119.977152,
         "lat": 30.517024,
@@ -60433,7 +60419,7 @@ window.subwayDataMap = {
           "10号线"
         ],
         "x": 830,
-        "y": -291,
+        "y": -153,
         "stationId": "hangzhou:geo:119.977152:30.517024"
       },
       {
@@ -60444,7 +60430,7 @@ window.subwayDataMap = {
           "10号线"
         ],
         "x": 884,
-        "y": -291,
+        "y": -153,
         "stationId": "hangzhou:geo:119.979225:30.535506"
       },
       {
@@ -60455,7 +60441,7 @@ window.subwayDataMap = {
           "10号线"
         ],
         "x": 938,
-        "y": -291,
+        "y": -153,
         "stationId": "hangzhou:geo:119.996098:30.543556"
       },
       {
@@ -60466,7 +60452,7 @@ window.subwayDataMap = {
           "10号线"
         ],
         "x": 992,
-        "y": -291,
+        "y": -153,
         "stationId": "hangzhou:geo:120.036936:30.548889"
       },
       {
@@ -60477,7 +60463,7 @@ window.subwayDataMap = {
           "10号线"
         ],
         "x": 1046,
-        "y": -291,
+        "y": -153,
         "stationId": "hangzhou:geo:120.059358:30.544374"
       }
     ],
@@ -63256,31 +63242,10 @@ window.subwayDataMap = {
       },
       {
         "u": "启航路",
-        "v": "八字桥",
-        "line": "10号线",
-        "color": "#D0970A",
-        "straightLengthKm": 4.656
-      },
-      {
-        "u": "八字桥",
-        "v": "下渚湖",
-        "line": "10号线",
-        "color": "#D0970A",
-        "straightLengthKm": 2.896
-      },
-      {
-        "u": "下渚湖",
-        "v": "舞阳",
-        "line": "10号线",
-        "color": "#D0970A",
-        "straightLengthKm": 3.935
-      },
-      {
-        "u": "舞阳",
         "v": "地信小镇",
         "line": "10号线",
         "color": "#D0970A",
-        "straightLengthKm": 1.263
+        "straightLengthKm": 12.047
       },
       {
         "u": "地信小镇",
