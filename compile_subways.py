@@ -250,8 +250,8 @@ def apply_december_network(key, nodes, edges):
     if 'walk' in spec:
         a, b = spec['walk']
         for name, other in [(a, b), (b, a)]:
-            nodes[name]['walkTo'] = other
-            nodes[name]['transferNote'] = f'可经站内通道步行至{other}站换乘，列车不直通。'
+            nodes[name].pop('walkTo', None)
+            nodes[name]['transferNote'] = f'可经站内通道步行至{other}站换乘，步行通道不计入列车线网。'
     for name, (x, y) in spec['layout'].items():
         if name in nodes:
             nodes[name].update(x=x, y=y)

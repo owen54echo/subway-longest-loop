@@ -628,8 +628,8 @@
             <div class="share-large-viewer-scroll"><img id="share-large-viewer-image" alt="完整路线大图"></div>
         </div>
 
-    <script src="subway_data.js?v=20261230-open-v2"></script>
-    <script src="city_extremes_results.js?v=20261230-open-v2"></script>
+    <script src="subway_data.js?v=20261230-rail-v3"></script>
+    <script src="city_extremes_results.js?v=20261230-rail-v3"></script>
     <script src="mobile-map-interaction.js"></script>
     <script src="topology-rules.js"></script>
     <script src="route-rules.js"></script>
@@ -835,21 +835,9 @@
                     }
                 });
 
-                for (const [a,b] of calculationTopology.walkingPairs) {
-                    const points = [a,b].map(name => nodes.find(n => n.name === name));
-                    if (!points.every(Boolean)) continue;
-                    const link = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-                    link.setAttribute('points', mapPolyline(points));
-                    link.setAttribute('stroke', 'var(--text-secondary)');
-                    link.setAttribute('stroke-dasharray', '3 3');
-                    link.setAttribute('stroke-width', '2');
-                    link.setAttribute('aria-label', a + '与' + b + '站内步行换乘');
-                    edgesGroup.appendChild(link);
-                }
-
                 // Draw base stations and bind tooltips/hovers
                 nodes.forEach(node => {
-                    const isTransfer = node.lines.length > 1 || Boolean(node.walkTo);
+                    const isTransfer = node.lines.length > 1;
 
                     const stationGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
                     const isUnavailable = isStationUnavailable(node);
@@ -1190,7 +1178,7 @@
                     const label = document.getElementById(`label-text-${node.name}`);
                     if (!label) return;
                     const priority = getStationLabelPriority(node);
-                    const isTransfer = node.lines.length > 1 || Boolean(node.walkTo);
+                    const isTransfer = node.lines.length > 1;
                     label.setAttribute("x", node.x);
                     label.setAttribute("y", node.y);
                     label.setAttribute("text-anchor", "start");
@@ -2771,8 +2759,8 @@
                 for (let i = 0; i < pathEdges.length; i++) {
                     const edge = filteredEdges[pathEdges[i]];
                     if (!edge) continue;
-                    const startStation = calculationTopology.platformName(stations[i], edge);
-                    const endStation = calculationTopology.platformName(stations[i+1], edge);
+                    const startStation = stations[i];
+                    const endStation = stations[i+1];
                     const lineName = edge.line;
                     const lineColor = edge.color || 'var(--neon-blue)';
                     
@@ -2780,9 +2768,6 @@
                         if (currentSegment) {
                             const previousEdge = filteredEdges[currentSegment.edgeIds[currentSegment.edgeIds.length - 1]];
                             currentSegment.continuesDirectly = calculationTopology.isThroughServiceTransition(previousEdge, edge);
-                            if (calculationTopology.isWalk(currentSegment.stations.at(-1), startStation)) {
-                                currentSegment.walkTo = startStation;
-                            }
                             segments.push(currentSegment);
                         }
                         currentSegment = {
@@ -2876,7 +2861,7 @@
                                     </div>
                                     ${!isLast ? `
                                         <div class="transfer-action-info">
-                                            ${continuesDirectly ? '无需下车，直通' : seg.walkTo ? '请下车，站内步行至' + escapeHtml(seg.walkTo) + '站换乘' : '请换乘'} <span class="next-line-badge" style="background-color: ${safeLineColor(nextSegColor, "var(--accent-color)")};">${escapeHtml(nextSegLine)}</span>
+                                            ${continuesDirectly ? '无需下车，直通' : '请换乘'} <span class="next-line-badge" style="background-color: ${safeLineColor(nextSegColor, "var(--accent-color)")};">${escapeHtml(nextSegLine)}</span>
                                         </div>
                                     ` : ''}
                                 </div>
@@ -2906,9 +2891,7 @@
 
                 const traversedStationSeq = {};
                 result.path_stations.forEach((name, idx) => {
-                    const platforms = new Set([idx-1, idx].filter(i => i>=0 && i<result.path_edges.length)
-                        .map(i => calculationTopology.platformName(name, filteredEdges[result.path_edges[i]])));
-                    calculationTopology.getMapStationNames(name).filter(n => platforms.has(name) || platforms.has(n)).forEach(mapStationName => {
+                    calculationTopology.getMapStationNames(name).forEach(mapStationName => {
                         if (!traversedStationSeq[mapStationName]) {
                             traversedStationSeq[mapStationName] = [];
                         }
@@ -3178,13 +3161,13 @@
                 const trainGroup = document.getElementById("train-group");
                 if (trainGroup) {
                     trainGroup.setAttribute("transform", `translate(${trainX}, ${trainY})`);
-                    trainGroup.style.display = currentSegment.walking ? "none" : "block";
+                    trainGroup.style.display = "block";
                 }
                 updateTrainMarker(currentSegment);
                 updateCruiseProgress();
 
                 document.getElementById("cruise-current-station").textContent = `当前站: ${currentSegment.from.name}`;
-                document.getElementById("cruise-next-station").textContent = currentSegment.walking ? `步行换乘至 ${currentSegment.to.name}` : `下一站: ${currentSegment.to.name}`;
+                document.getElementById("cruise-next-station").textContent = `下一站: ${currentSegment.to.name}`;
 
                 const trackToggle = document.getElementById("cruise-track-toggle");
                 if (trackToggle && trackToggle.checked) {
@@ -3265,7 +3248,6 @@
                     cruiseSegments.push({
                         from: p2.cruiseFrom ? { ...p1, name: p2.cruiseFrom } : p1,
                         to: p2.cruiseTo ? { ...p2, name: p2.cruiseTo } : p2,
-                        walking: calculationTopology.isWalk(p1.name, p2.name),
                         dx: dx,
                         dy: dy,
                         length: len || 1.0,
@@ -4363,7 +4345,7 @@
                     try {
                         if (!geographicDataPromises.has(requestedCity)) {
                             const file = requestedCity === "guangzhou" ? "guangfo" : requestedCity;
-                            geographicDataPromises.set(requestedCity, fetch(`data/geometry/${file}.json?v=20261230-open-v2`).then(response => {
+                            geographicDataPromises.set(requestedCity, fetch(`data/geometry/${file}.json?v=20261230-rail-v3`).then(response => {
                                 if (!response.ok) throw new Error("地理走向数据加载失败");
                                 return response.json();
                             }));

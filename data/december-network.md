@@ -14,7 +14,7 @@
 
 除官桥外，广州、杭州新增站位来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。原始对象类型、编号与数据时间见 JSON。由 WGS84 近似换算到项目坐标，示意图人工布点。
 
-- [广州](https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11161558.html) 建设六马路与淘金站内换乘，地图分别设站，路径搜索按站内步行换乘处理，不包含步行时间。[12 号线站序](https://ep.ycwb.com/epaper/gdjs/h5/html5/2026-07/07/content_1163_757943.htm)及[13 号线站名](https://ep.ycwb.com/epaper/gdjs/html/2026-09/08/content_1164_765127.htm)。
+- [广州](https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_11161558.html) 建设六马路与淘金站内换乘，地图分别设站，计算时区分两个车站，步行通道不作为列车可行区间。[12 号线站序](https://ep.ycwb.com/epaper/gdjs/h5/html5/2026-07/07/content_1163_757943.htm)及[13 号线站名](https://ep.ycwb.com/epaper/gdjs/html/2026-09/08/content_1164_765127.htm)。
 - [杭州](https://ori.hangzhou.com.cn/ornews/content/2026-12/26/content_9443529.htm) 直通车按 10 号线一条线路计算，不模拟短交路。[首日运营公告](https://www.hzzx.gov.cn/content/2026-12/29/content_9444658.htm)明确八字桥、下渚湖、舞阳越站不停，启航路至地信小镇按一个客运区间计算。10 号线共 22 座客运站。
 - [广州开通报道](https://huacheng.gz-cmc.com/pages/2026/12/30/8f6eb139e4874042b0d1923254d21963.html)确认 4 号线官桥位于新造和石碁之间。[官桥坐标](https://zh.wikipedia.org/wiki/官桥站_(广州市))用于切分原有轨迹。官桥北属于广东城际，不计入地铁站数。庆盛和庆丰仍分属 4 号线和 13 号线。
 - 12 月 30 日核对高德北京、青岛、宁波、杭州的更新区间，站序和换乘与本次修订一致。广州高德接口仍返回旧图，站序沿用公开站名清单及开通报道。

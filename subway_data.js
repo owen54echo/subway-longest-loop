@@ -23403,8 +23403,7 @@ window.subwayDataMap = {
           "5号线"
         ],
         "stationId": "guangzhou:geo:113.286549:23.136365",
-        "walkTo": "建设六马路",
-        "transferNote": "可经站内通道步行至建设六马路站换乘，列车不直通。"
+        "transferNote": "可经站内通道步行至建设六马路站换乘，步行通道不计入列车线网。"
       },
       {
         "name": "区庄",
@@ -26882,8 +26881,7 @@ window.subwayDataMap = {
           "12号线",
           "13号线"
         ],
-        "walkTo": "淘金",
-        "transferNote": "可经站内通道步行至淘金站换乘，列车不直通。",
+        "transferNote": "可经站内通道步行至淘金站换乘，步行通道不计入列车线网。",
         "x": 1289,
         "y": 805,
         "stationId": "guangzhou:geo:113.285217:23.131691"
